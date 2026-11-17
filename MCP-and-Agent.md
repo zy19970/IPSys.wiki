@@ -45,7 +45,7 @@ MCP 参数 `section` 必须结合 `workspace` 使用，同一个英文值在个�
 | 回收站 | `list_trash`、`restore_trash`、`purge_trash` |
 | 读取 Agent 规范 | `get_agent_guidance` |
 
-普通文件夹统一为 `archive_folder`，必须明确工作区与 `section`（公司支持 certificate/achievement/party/general/project，个人支持 certificate/achievement/academic/general/project）。其中 `section=project` 时，`parent_id` **必须是具体项目 FolderId 或项目内另一文件夹 FolderId**，不能直接创建在虚拟“公司项目”分类根目录；跨模块共享/移动到项目也必须选择真实的项目或其子目录；当前 MCP 注册 43 项工具。附件的全局名称可使用 `update_file_metadata(workspace,file_id,name)` 修改；这会更新同一 FileId 的全局名称而保留各 LinkId 的独立显示别名、文件原件与版本。实际工具名称、参数和授权条件应通过连接后的 `tools/list` 与仓库 [MCP_CODEX.md](https://github.com/zy19970/IPSys/blob/main/MCP_CODEX.md) 核对，不建议使用早期已下线的 `v2_*` 历史别名。
+普通文件夹统一为 `archive_folder`，必须明确工作区与 `section`（公司支持 certificate/achievement/party/general/project，个人支持 certificate/achievement/academic/general/project）。其中 `section=project` 时，`parent_id` **必须是具体项目 FolderId 或项目内另一文件夹 FolderId**，不能直接创建在虚拟“公司项目”分类根目录；跨模块共享/移动到项目也必须选择真实的项目或其子目录；MCP 的工具数量与名称以客户端刷新后的 `tools/list` 为准；除了业务工具，还有四个资料库级工具（`get_vault_storage`、`reclaim_vault_space`、`get_vault_reclaim_status`、`cancel_vault_reclaim`），它们不接收 `workspace`。附件的全局名称可使用 `update_file_metadata(workspace,file_id,name)` 修改；这会更新同一 FileId 的全局名称而保留各 LinkId 的独立显示别名、文件原件与版本。实际工具名称、参数和授权条件应通过连接后的 `tools/list` 与仓库 [MCP_CODEX.md](https://github.com/zy19970/IPSys/blob/main/MCP_CODEX.md) 核对，不建议使用早期已下线的 `v2_*` 历史别名。
 
 ## 示例任务
 
@@ -59,6 +59,6 @@ MCP 参数 `section` 必须结合 `workspace` 使用，同一个英文值在个�
 
 软件自带的 MCP 工具不能直接替代 PDF/Word/Excel 内容阅读与语义理解。真正的扩词、内容分析、必要的 OCR 和可信度判断由 Agent 自身可用能力完成；如果原件无法阅读，不应根据文件名编造编号、日期或摘要。
 
-写操作应使用 `request_id` 幂等控制，遇到执行结果不确定时先查原请求状态，不盲目重传；永久删除需要明确确认和回收站身份。
+支持幂等编号的业务写工具应使用 `request_id`，同一操作重试复用原编号与参数；库级空间回收使用 `taskId` 轮询，不使用业务写入编号。执行结果不确定时先查询原任务状态，不盲目重传；永久删除前确认回收站的实际身份和操作范围。
 
 [[Agent 工作规范|Agent-Guidance]] · [[开发者指南|Developer-Architecture]]
